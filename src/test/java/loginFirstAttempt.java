@@ -2,6 +2,7 @@ import org.openqa.selenium.By;
 import org.openqa.selenium.WebDriver;
 import org.openqa.selenium.chrome.ChromeDriver;
 import org.openqa.selenium.edge.EdgeDriver;
+import org.testng.Assert;
 import org.testng.annotations.Test;
 
 public class loginFirstAttempt {
@@ -24,6 +25,15 @@ public class loginFirstAttempt {
         driver.findElement(By.id("login-email")).sendKeys("ngomakhanyi88@gmail.com");
         driver.findElement(By.id("login-password")).sendKeys("Khanyisile@21");
         driver.findElement(By.id("login-submit")).click();
+
+        driver.findElement(By.xpath("//*[@id=\"app-main-content\"]/section/div[1]/h2")).isDisplayed();
+
+        String myCoursesText = driver.findElement(By.xpath("//*[@id=\"app-main-content\"]/section/div[1]/h2")).getText();
+        System.out.println(myCoursesText);
+        Assert.assertEquals(myCoursesText,"Welcome back, Khanyisile! \uD83D\uDC4B");
     }
+
+//Testing if the git is working fine.
+
 
 }
